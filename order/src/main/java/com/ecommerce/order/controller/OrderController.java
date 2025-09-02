@@ -16,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class OrderController {
 
-    @Autowired
     private final OrderService orderService;
 
     @PostMapping

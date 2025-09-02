@@ -12,10 +12,13 @@ import com.ecommerce.order.model.OrderItem;
 import com.ecommerce.order.repository.OrderRepository;
 import com.ecommerce.order.service.OrderService;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
 
-    private OrderRepository orderRepository;
+    private final OrderRepository orderRepository;
 
     @Override
     public void placeOrder(OrderDto orderDto) {
@@ -33,8 +36,9 @@ public class OrderServiceImpl implements OrderService {
 
     private OrderItem mapToDto(OrderItemDto orderItemDto) {
         OrderItem orderItem = new OrderItem();
-        orderItem.setPrice(orderItemDto.getPrice());
+        orderItem.setProductName(orderItemDto.getProductName());
         orderItem.setQuantity(orderItemDto.getQuantity());
+        orderItem.setPrice(orderItemDto.getPrice());
         orderItem.setSkuCode(orderItemDto.getSkuCode());
         return orderItem;
     }
